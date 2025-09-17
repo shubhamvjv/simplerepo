@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  # Ensure metadata.name is a safe slug (lowercase, hyphens, alphanumeric only)
+  name: "{{ name | lower | replace(' ', '-') | replace('[^a-z0-9-]', '-') }}"
+  description: "A static Next.js site scaffolded by Backstage"
+  annotations:
+    github.com/project-slug: "{{ owner }}/{{ name | lower | replace(' ', '-') | replace('[^a-z0-9-]', '-') }}"
+spec:
+  type: website
+  lifecycle: experimental
+  owner: "{{ owner }}"
